@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lab Supplies Store</title>
+  <style>
+    body {
+  font-family:Georgia, 'Times New Roman', Times, serif;
+  margin: 0;
+  padding: 0;
+  background:grey;
+}
+
+header {
+  background:darkorchid;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.product {
+  background: white;
+  border: 1px solid #ccc;
+  padding: 1rem;
+  text-align: center;
+}
+
+.product img {
+  width: 100%;
+  height: 100px;
+  object-fit: contain;
+}
+
+.cart {
+  background: #fff;
+  padding: 1rem;
+  margin: 1rem;
+  border: 1px solid #ccc;
+  text-align: center;
+}
+button:hover {
+  background-color: #b96029;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1><center><b>LAB ACCESSORIES STORE🧪</b></center> </h1>
+  </header>
+
+  <main>
+    <div class="product-grid" id="productGrid"></div>
+    <div class="cart">
+      <h2>🛒 Order Summary</h2>
+      <p id="total">Total: ₹0</p>
+      <button onclick="placeOrder()">Place Order</button>
+    </div>
+  </main>
+
+  <script>
+    const products = [
+  { name: "Beaker", price: 50 },
+  { name: "Test Tube", price: 20 },
+  { name: "Measuring Cylinder", price: 80 },
+  { name: "Conical Flask", price: 60 },
+  { name: "Volumetric Flask", price: 100 },
+  { name: "Burette", price: 120 },
+  { name: "Pipette", price: 40 },
+  { name: "Acid Bottle", price: 150 },
+  { name: "Base Bottle", price: 140 },
+  { name: "Salt Crystals", price: 30 },
+  { name: "Wire", price: 10 },
+  { name: "Breadboard", price: 90 },
+  { name: "Resistors Pack", price: 25 },
+  { name: "Capacitors Pack", price: 35 },
+  { name: "IC 555 Timer", price: 60 }
+];
+
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  products.forEach((product, index) => {
+    const div = document.createElement("div");
+    div.className = "product";
+    div.innerHTML = `
+      <h3>${product.name}</h3>
+      <p>₹${product.price}</p>
+      <input type="number" min="0" value="0" onchange="updateTotal()" data-index="${index}" />
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function updateTotal() {
+  let total = 0;
+  document.querySelectorAll("input[type='number']").forEach(input => {
+    const index = input.getAttribute("data-index");
+    const quantity = parseInt(input.value) || 0;
+    total += quantity * products[index].price;
+  });
+  document.getElementById("total").innerText = `Total: ₹${total}`;
+}
+
+function placeOrder() {
+  alert("Order placed successfully!");
+}
+
+renderProducts();
+  </script>
+</body>
+</html>
